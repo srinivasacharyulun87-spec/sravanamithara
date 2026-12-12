@@ -38,7 +38,7 @@ function show() {
       ? sections[chosen][1] + ': coming in a later step.'
       : sections[chosen][2] + ': తర్వాతి దశలో వస్తుంది.';
   }
-}
+} 
 
 document.getElementById('lang').onclick = () => {
   lang = lang === 'en' ? 'te' : 'en';
