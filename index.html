@@ -7,7 +7,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1128">
+<link rel="apple-touch-icon" href="icon-192.png">
 <body>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js");
+    });
+  }
+</script>
   <header>
     <button id="menuBtn" class="icon" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     <a class="brand" href="#home"><span class="logo" aria-hidden="true">ॐ</span><b data-en="Sravanamithra" data-te="శ్రవణమిత్ర">Sravanamithra</b></a>
