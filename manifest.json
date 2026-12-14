@@ -13,13 +13,13 @@
   "theme_color": "#0a1128",
   "icons": [
     {
-      "src": "https://srinivasacharyulun87-spec.github.io/sravanamithara/icon-192.png",
+      "src": "https://srinivasacharyulun87-spec.github.io/sravanamithara/icon-192.png.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://srinivasacharyulun87-spec.github.io/sravanamithara/icon-512.png",
+      "src": "https://srinivasacharyulun87-spec.github.io/sravanamithara/icon-512.png.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
