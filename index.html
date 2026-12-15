@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sravanamithra</title>
+  <meta name="description" content="Telugu and English Panchangam companion.">
+  <meta name="theme-color" content="#0a1128">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png.png">
+  <link rel="apple-touch-icon" href="icon-192.png.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="menuBtn" class="icon" type="button" data-label="menu" aria-label="Menu" aria-controls="drawer" aria-expanded="false">☰</button>
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">ॐ</span><b data-t="appName">Sravanamithra</b></a>
+    <button id="lang" class="pill" type="button">తెలుగు</button>
+    <button id="setBtn" class="icon" type="button" data-label="settings" aria-label="Settings" aria-controls="settings" aria-expanded="false">⚙</button>
+  </header>
+
+  <div id="settings" class="panel" hidden>
+    <b data-t="textSize">Text size</b>
+    <button id="small" class="pill" type="button" data-t="normal">Normal</button>
+    <button id="big" class="pill" type="button" data-t="large">Large</button>
+    <label class="field"><span data-t="method">Calculation method</span><select id="method"></select></label>
+    <small><span data-t="version">Version</span> <span id="version"></span></small>
+  </div>
+
+  <nav id="drawer" class="panel" data-label="menu" aria-label="Menu" hidden></nav>
+
+  <main>
+    <section id="hero" class="hero">
+      <p data-t="welcome">Welcome to Sravanamithra</p>
+      <h1 id="date"></h1>
+      <p data-t="tagline">Your Companion in Vedic Wisdom</p>
+    </section>
+
+    <section id="controls" class="card">
+      <label class="field"><span data-t="city">City</span><select id="city"></select></label>
+      <div class="datebar">
+        <button id="prev" class="pill" type="button" data-t="prev">← Previous</button>
+        <button id="today" class="pill" type="button" data-t="today">Today</button>
+        <button id="next" class="pill" type="button" data-t="next">Next →</button>
+      </div>
+      <label class="field"><span data-t="pickDate">Choose a date</span><input id="picker" type="date" min="2020-01-01" max="2035-12-31"></label>
+    </section>
+
+    <p id="error" class="warn" role="alert" hidden></p>
+    <noscript><p class="warn">Please turn on JavaScript to use Sravanamithra.</p></noscript>
+
+    <div id="home">
+      <section id="panchang" class="card" aria-live="polite"></section>
+      <section id="timings" class="card"></section>
+      <section id="special" class="card"></section>
+      <section id="upcoming" class="card"></section>
+      <div id="tiles" class="tiles"></div>
+      <section class="card quote">
+        <h2 data-t="quote">Today's spiritual quote</h2>
+        <p data-t="quoteText"></p>
+      </section>
+      <section class="card">
+        <h2 data-t="about">About Sravanamithra</h2>
+        <p data-t="aboutText"></p>
+      </section>
+    </div>
+
+    <section id="page" class="card" hidden>
+      <a class="pill" href="#home" data-t="home">← Home</a>
+      <h2 id="pageTitle"></h2>
+      <div id="pageBody"></div>
+    </section>
+  </main>
+
+  <script src="version.js"></script>
+  <script src="translations.js"></script>
+  <script src="info.js"></script>
+  <script src="cities.js"></script>
+  <script src="festivals.js"></script>
+  <script src="book.js"></script>
+  <script src="panchangam.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
