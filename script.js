@@ -8,12 +8,27 @@
     : [{ id: 'hyderabad', nameEn: 'Hyderabad', nameTe: 'హైదరాబాద్', lat: 17.385, lon: 78.487 }];
   const IST = 19800000;
 
-  // [route, icon, text key]
+  // Text for the new menu and tabs. Added only if translations.js does not have it yet. [English, Telugu]
+  const EXTRA = {
+    sections: ['Sections', 'విభాగాలు'],
+    closeMenu: ['Close menu', 'మెనూ మూసివేయి'],
+    tabsLabel: ['Section tabs', 'విభాగాల టాబ్స్'],
+    detailTitle: ['Full-day details', 'రోజు మొత్తం వివరాలు'],
+    readTitle: ['How to read this app', 'ఈ యాప్\u200Cను ఎలా చదవాలి'],
+    readBook: ['📖 = value taken from the printed Panchangam book.', '📖 = ముద్రిత పంచాంగం పుస్తకం నుంచి తీసుకున్న విలువ.'],
+    readCalc: ['🧮 = value calculated by the app (approximate).', '🧮 = యాప్ లెక్కించిన విలువ (సుమారుగా).'],
+    readMarks: ['✓ = good time, ✕ = usually avoided.', '✓ = శుభ సమయం, ✕ = సాధారణంగా మానుకునేది.'],
+    readConfirm: ['For important events, please confirm with your Panchangam or a priest.', 'ముఖ్యమైన కార్యక్రమాలకు మీ పంచాంగం లేదా పురోహితులతో సరిచూసుకోండి.']
+  };
+  Object.keys(EXTRA).forEach(key => { if (!TEXT[key]) TEXT[key] = EXTRA[key]; });
+
+  // The seven sections: [route, icon, text key]. The order here is the order in the menu and in the tabs.
   const PAGES = [
     ['panchangam', '☀', 'pageDetail'], ['rasis', '✦', 'pageRasis'], ['nakshatras', '★', 'pageStars'],
-    ['festivals', '❁', 'pageFestivals'], ['muhurtham', '◷', 'pageMuhurtham'], ['horoscope', '☾', 'pageHoroscope']
+    ['festivals', '❁', 'pageFestivals'], ['muhurtham', '◷', 'pageMuhurtham'], ['horoscope', '☾', 'pageHoroscope'],
+    ['about', 'ॐ', 'about']
   ];
-  const DATE_PAGES = ['', 'panchangam', 'muhurtham', 'horoscope'];
+  const DATE_PAGES = ['panchangam', 'muhurtham', 'horoscope'];   // sections that show the city and date controls
   const TIMINGS = [
     ['rahu', 'aboutRahu'], ['yamagandam', 'aboutYama'], ['gulika', 'aboutGulika'], ['varjyam', 'aboutVarjyam'],
     ['durmuhurtham', 'aboutDur'], ['amrita', 'aboutAmrita'], ['abhijit', 'aboutAbhijit'], ['brahma', 'aboutBrahma']
@@ -57,6 +72,7 @@
     node.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false));
     return node;
   }
+  const attrs = (node, list) => { Object.keys(list).forEach(k => node.setAttribute(k, list[k])); return node; };
   const fill = (id, ...children) => $(id).replaceChildren(...children.flat(Infinity).filter(Boolean));
 
   function longDate(iso, options) {
@@ -114,10 +130,15 @@
   /* ---------- building blocks ---------- */
   const tag = src => el('span', { className: 'src', title: t(src === 'book' ? 'fromBook' : 'calculated') },
     src === 'book' ? '📖' : '🧮');
-  const row = (label, value, src, wide, note) => el('div', { className: wide ? 'wide' : '' },
+  const row = (label, value, src, wide, note, tone) => el('div', { className: [wide ? 'wide' : '', tone || ''].join(' ').trim() },
     el('dt', {}, label, ' ', src && tag(src)), el('dd', {}, value), note && el('small', {}, note));
-  const badge = data => el('p', { className: 'badge' },
+  const badge = data => el('p', { className: 'badge ' + (data.source === 'book' ? 'book' : data.source === 'mixed' ? 'mixed' : 'calc') },
     t(data.source === 'book' ? 'fromBook' : data.source === 'mixed' ? 'mixed' : 'calculated'));
+  // Good times get a green mark, times to avoid get a red mark (shape + colour, so it works without colour too)
+  const TONE = { abhijit: 'good', brahma: 'good', amrita: 'good', rahu: 'avoid', yamagandam: 'avoid', gulika: 'avoid', varjyam: 'avoid', durmuhurtham: 'avoid' };
+  const legend = () => el('p', { className: 'legend' },
+    el('span', {}, el('b', { className: 'g' }, '✓ '), t('legendGood')),
+    el('span', {}, el('b', { className: 'a' }, '✕ '), t('legendAvoid')));
   const bookNotes = data => [
     data.source !== 'calc' && el('p', { className: 'muted' }, t('bookNote')),
     data.warnings.length > 0 && el('p', { className: 'warn' }, t('mismatch') + ' ' + data.warnings.map(t).join(', '))
@@ -125,7 +146,7 @@
 
   function timingRows(data, keys, explain) {
     return keys.map(([key, about]) => row(t(key), ranges(data[key].value), data[key].src, true,
-      explain ? 'ℹ ' + t(about) : null));
+      explain ? 'ℹ ' + t(about) : null, TONE[key]));
   }
 
   function specialItems(data) {
@@ -147,22 +168,27 @@
       el('b', {}, nameOf(f)),
       el('span', {}, longDate(f.date, { weekday: 'short' }) + when),
       f.noteEn && el('small', {}, state.lang === 'te' ? f.noteTe : f.noteEn));
-    button.onclick = () => { setDate(f.date); location.hash = '#home'; };
+    button.onclick = () => { setDate(f.date); go('panchangam'); };
     return el('li', {}, button);
   }
 
-  /* ---------- screens ---------- */
-  function renderHome() {
+  /* ---------- the seven sections ---------- */
+  // Tab 1: Daily Panchangam (several cards)
+  function renderPanchangam() {
     const data = dayData(state.date);
     const limbs = ['tithi', 'nakshatra', 'yoga', 'karana'].map(k =>
-      row(t(k), limbText(k, data[k].value, data.nextRise), data[k].src, true));
+      row(t(k), limbText(k, data[k].value, data.nextRise), data[k].src, true, null, k === 'tithi' || k === 'nakshatra' ? 'key' : ''));
+    // The day's tithi and nakshatra at sunrise, shown at the top
+    const atSunrise = kind => { const item = data[kind].value[0]; return item.index === null ? item.raw : limbName(kind, item.index); };
+    fill('heroSummary', el('span', { className: 'chip' }, atSunrise('tithi')), el('span', { className: 'chip' }, atSunrise('nakshatra')),
+      el('small', {}, t('atSunrise')));
     fill('panchang',
       el('h2', {}, t('panchangam')), badge(data),
       el('dl', {}, limbs,
         row(t('sunrise'), time(data.sunrise.value), data.sunrise.src),
         row(t('sunset'), time(data.sunset.value), data.sunset.src)),
       bookNotes(data));
-    fill('timings', el('h2', {}, t('timings')), el('dl', {}, timingRows(data, TIMINGS)));
+    fill('timings', el('h2', {}, t('timings')), legend(), el('dl', {}, timingRows(data, TIMINGS)));
 
     const special = specialItems(data);
     fill('special', el('h2', {}, t('special')),
@@ -172,6 +198,19 @@
     fill('upcoming', el('h2', {}, t('upcoming')),
       next.length ? el('ul', { className: 'festivals' }, next.map(festivalItem)) : el('p', {}, t('noFestivals')),
       el('p', { className: 'muted' }, t('festivalNote')));
+
+    // Whole-day list of tithi, nakshatra, yoga, karana. Keeps its open or closed state when the screen redraws.
+    const old = $('detail').querySelector('details');
+    const position = Panchangam.positions[state.method];
+    const all = ['tithi', 'nakshatra', 'yoga', 'karana'].map(kind => {
+      const list = Panchangam.spans(position, Panchangam.LIMBS[kind], data.calc.rise, data.calc.nextRise);
+      return [el('h3', {}, t(kind), ' ', tag(data[kind].src)),
+        data[kind].src === 'book' ? el('p', {}, limbText(kind, data[kind].value, data.nextRise))
+          : el('ul', {}, list.map(s => el('li', {}, limbName(kind, s.index) + ': ' + time(s.start) + ' – ' + time(s.end))))];
+    });
+    fill('detail', el('details', { open: Boolean(old && old.open) }, el('summary', {}, t('detailTitle')), all,
+      el('p', { className: 'muted' }, t('method') + ': ' + t(state.method)),
+      el('p', { className: 'muted' }, t('methodNote'))));
   }
 
   function padaText(starIndex) {
@@ -179,29 +218,13 @@
   }
   const fact = (label, value) => el('p', {}, el('b', {}, label + ': '), value);
 
+  // Tabs 2 to 6 each return the content of their own area
   const views = {
-    panchangam() {
-      const data = dayData(state.date);
-      const position = Panchangam.positions[state.method];
-      const all = ['tithi', 'nakshatra', 'yoga', 'karana'].map(kind => {
-        const list = Panchangam.spans(position, Panchangam.LIMBS[kind], data.calc.rise, data.calc.nextRise);
-        return [el('h3', {}, t(kind), ' ', tag(data[kind].src)),
-          data[kind].src === 'book' ? el('p', {}, limbText(kind, data[kind].value, data.nextRise))
-            : el('ul', {}, list.map(s => el('li', {}, limbName(kind, s.index) + ': ' + time(s.start) + ' – ' + time(s.end))))];
-      });
-      return [badge(data), all, bookNotes(data),
-        el('p', { className: 'muted' }, t('method') + ': ' + t(state.method)),
-        el('p', { className: 'muted' }, t('methodNote'))];
-    },
-    muhurtham() {
-      const data = dayData(state.date);
-      return [badge(data), el('dl', {}, timingRows(data, TIMINGS, true)), bookNotes(data)];
-    },
     rasis() {
       return INFO.rasis.map((rasi, r) => {
         const padas = [];
         for (let i = r * 9; i < r * 9 + 9; i++) padas.push(nameOf(INFO.nakshatras[Math.floor(i / 4)]) + ' ' + (i % 4 + 1));
-        return el('details', {}, el('summary', {}, el('span', { className: 'sign' }, rasi.symbol + '︎'), nameOf(rasi)),
+        return el('details', {}, el('summary', {}, el('span', { className: 'sign' }, rasi.symbol + '\uFE0E'), nameOf(rasi)),
           fact(t('lord'), pick(INFO.lords[rasi.lord])),
           fact(t('element'), pick(INFO.elements[rasi.element])),
           fact(t('starsIn'), padas.join(', ')));
@@ -219,6 +242,10 @@
         FESTIVALS.length === 0 && el('p', {}, t('noFestivals')),
         el('p', { className: 'muted' }, t('festivalNote'))];
     },
+    muhurtham() {
+      const data = dayData(state.date);
+      return [badge(data), legend(), el('dl', {}, timingRows(data, TIMINGS, true)), bookNotes(data)];
+    },
     horoscope() {
       const data = dayData(state.date);
       const moon = data.calc.moonSign.map(s => ({ index: s.index, end: s.end }));
@@ -228,17 +255,80 @@
     }
   };
 
-  /* ---------- drawing the whole screen ---------- */
+  /* ---------- menu (left sidebar) and tabs ---------- */
+  const tabButtons = {};
+  const sideLinks = {};
   const route = () => {
     const name = location.hash.slice(1);
-    return PAGES.some(p => p[0] === name) ? name : '';
+    return PAGES.some(p => p[0] === name) ? name : 'panchangam';   // an empty or old address opens the first tab
   };
-
-  function menuLinks() {
-    return PAGES.map(([name, icon, key]) => el('a', { href: '#' + name },
-      Object.assign(el('span', {}, icon + ' '), { ariaHidden: 'true' }), t(key)));
+  function go(name) {
+    if (location.hash === '#' + name) window.scrollTo(0, 0);
+    else location.hash = '#' + name;
   }
 
+  // Made once. render() only changes their text and highlight, so the keyboard focus is never lost.
+  function buildNav() {
+    PAGES.forEach(([name, icon, key]) => {
+      const iconNode = () => attrs(el('span', { className: 'ico' }, icon + '\uFE0E'), { 'aria-hidden': 'true' });
+      const labelNode = () => { const s = el('span', { className: 'lbl' }); s.dataset.t = key; return s; };
+
+      const tab = attrs(el('button', { type: 'button', id: 'tabbtn-' + name, className: 'tab', tabIndex: -1 }, iconNode(), labelNode()),
+        { role: 'tab', 'aria-controls': 'tab-' + name, 'aria-selected': 'false' });
+      tab.onclick = () => go(name);
+      tabButtons[name] = tab;
+      $('tabs').append(tab);
+
+      const link = el('a', { href: '#' + name, className: 'side-link' }, iconNode(), labelNode());
+      sideLinks[name] = link;
+      $('sideNav').append(link);
+    });
+  }
+
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showNav(current) {
+    PAGES.forEach(([name]) => {
+      const on = name === current;
+      tabButtons[name].setAttribute('aria-selected', String(on));
+      tabButtons[name].tabIndex = on ? 0 : -1;
+      sideLinks[name].classList.toggle('active', on);
+      if (on) sideLinks[name].setAttribute('aria-current', 'page'); else sideLinks[name].removeAttribute('aria-current');
+    });
+    // Keep the chosen tab in the middle of a scrolling tab row
+    const strip = $('tabs');
+    const active = tabButtons[current];
+    if (strip.scrollWidth > strip.clientWidth + 1) {
+      strip.scrollTo({ left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+  }
+
+  const wide = window.matchMedia('(min-width: 1024px)');           // large screen: the sidebar stays on the left
+  const isWide = () => wide.matches;
+  const drawerOpen = () => $('sidebar').classList.contains('open');
+  function showMenuState() {
+    const expanded = isWide() ? !document.body.classList.contains('nav-hidden') : drawerOpen();
+    $('menuBtn').setAttribute('aria-expanded', String(expanded));
+  }
+  function openDrawer() {
+    $('sidebar').classList.add('open');
+    document.body.classList.add('drawer-open');
+    showMenuState();
+    $('sideClose').focus({ preventScroll: true });
+  }
+  function closeDrawer(focusThis) {
+    $('sidebar').classList.remove('open');
+    document.body.classList.remove('drawer-open');
+    showMenuState();
+    if (focusThis) focusThis.focus({ preventScroll: true });
+  }
+  function closeSettings() {
+    $('settings').hidden = true;
+    $('setBtn').setAttribute('aria-expanded', 'false');
+  }
+  // The top bar height is needed so the tabs and the large-screen sidebar sit just below it
+  const measureHeader = () => document.documentElement.style.setProperty('--head-h', document.querySelector('header').offsetHeight + 'px');
+
+  /* ---------- drawing the whole screen ---------- */
   function render() {
     const root = document.documentElement;
     root.lang = state.lang;
@@ -254,19 +344,17 @@
     $('city').value = state.city;
     $('picker').value = state.date;
     $('date').textContent = longDate(state.date);
-    fill('tiles', menuLinks());
-    fill('drawer', menuLinks());
 
     const name = route();
-    $('hero').hidden = name !== '';
+    showNav(name);
+    PAGES.forEach(([page]) => { $('tab-' + page).hidden = page !== name; });
+    $('hero').hidden = name !== 'panchangam';
     $('controls').hidden = !DATE_PAGES.includes(name);
-    $('home').hidden = name !== '';
-    $('page').hidden = name === '';
     try {
-      if (name === '') renderHome();
-      else {
-        $('pageTitle').textContent = t(PAGES.find(p => p[0] === name)[2]) + (DATE_PAGES.includes(name) ? ' · ' + longDate(state.date, { weekday: undefined }) : '');
-        fill('pageBody', views[name]());
+      if (name === 'panchangam') renderPanchangam();
+      else if (views[name]) {
+        $('title-' + name).textContent = t(PAGES.find(p => p[0] === name)[2]) + (DATE_PAGES.includes(name) ? ' · ' + longDate(state.date, { weekday: undefined }) : '');
+        fill('body-' + name, views[name]());
       }
       $('error').hidden = true;
     } catch (e) {
@@ -274,6 +362,7 @@
       $('error').hidden = false;
       $('error').textContent = 'Something went wrong while showing this screen. Please check the last file you edited.';
     }
+    measureHeader();
   }
 
   function setDate(iso) {
@@ -284,41 +373,17 @@
   }
 
   /* ---------- events (each attached once) ---------- */
-  const panels = [['drawer', 'menuBtn'], ['settings', 'setBtn']];
-  function closePanels() {
-    panels.forEach(([panel, button]) => { $(panel).hidden = true; $(button).setAttribute('aria-expanded', 'false'); });
-  }
-  panels.forEach(([panel, button]) => {
-    $(button).onclick = () => {
-      const open = $(panel).hidden;
-      closePanels();
-      $(panel).hidden = !open;
-      $(button).setAttribute('aria-expanded', String(open));
-    };
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanels(); });
-  $('drawer').addEventListener('click', e => { if (e.target.closest('a')) closePanels(); });
+  buildNav();
 
-  const change = (key, value, saveAs) => { state[key] = value; store.set(key, saveAs === undefined ? value : saveAs); render(); };
-  $('lang').onclick = () => change('lang', state.lang === 'en' ? 'te' : 'en');
-  $('small').onclick = () => change('large', false, 'no');
-  $('big').onclick = () => change('large', true, 'yes');
-  $('method').onchange = e => change('method', e.target.value);
-  $('city').onchange = e => change('city', e.target.value);
-  $('prev').onclick = () => setDate(addDays(state.date, -1));
-  $('next').onclick = () => setDate(addDays(state.date, 1));
-  $('today').onclick = () => setDate(todayIso());
-  $('picker').onchange = e => setDate(e.target.value);
+  // Menu button: opens the drawer on a phone, hides or shows the sidebar on a large screen
+  $('menuBtn').onclick = () => {
+    if (isWide()) { document.body.classList.toggle('nav-hidden'); showMenuState(); }
+    else if (drawerOpen()) closeDrawer($('menuBtn'));
+    else openDrawer();
+  };
+  $('sideClose').onclick = () => closeDrawer($('menuBtn'));
+  $('scrim').onclick = () => closeDrawer($('menuBtn'));                 // a tap outside the drawer closes it
+  $('sideNav').addEventListener('click', e => { if (e.target.closest('a') && !isWide()) closeDrawer($('main')); });
 
-  window.addEventListener('hashchange', () => { closePanels(); render(); window.scrollTo(0, 0); });
-  // If the app stays open past midnight, move to the new day
-  const newDay = () => { if (state.followToday && state.date !== todayIso()) setDate(todayIso()); };
-  document.addEventListener('visibilitychange', newDay);
-  window.setInterval(newDay, 60000);
-
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
-  $('version').textContent = window.APP_VERSION || '';
-  render();
-})();
+  $('setBtn').onclick = () => {
+    const open = $('settings').hidd
