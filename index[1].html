@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sravanamithra</title>
+  <meta name="description" content="Telugu and English Panchangam companion.">
+  <meta name="theme-color" content="#14072b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png.png">
+  <link rel="apple-touch-icon" href="icon-192.png.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- INTRO: a short welcome screen when the app is opened. It stays hidden unless script.js shows it. -->
+  <div id="intro" class="intro" hidden>
+    <div class="intro-box">
+      <span class="intro-logo" aria-hidden="true">ॐ</span>
+      <p class="intro-name">శ్రవణమిత్ర</p>
+      <p class="intro-en">Sravanamithra</p>
+      <p class="intro-tag" data-t="tagline">Your Companion in Vedic Wisdom</p>
+      <span class="intro-bar" aria-hidden="true"><i></i></span>
+    </div>
+    <button id="introSkip" class="pill intro-skip" type="button" data-t="skip">Skip</button>
+  </div>
+
+  <!-- TOP BAR: menu button (left), name, language, settings. No section links here. -->
+  <header>
+    <button id="menuBtn" class="icon" type="button" data-label="menu" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a class="brand" href="#panchangam"><span class="logo" aria-hidden="true">ॐ</span><b data-t="appName">Sravanamithra</b></a>
+    <button id="lang" class="pill" type="button">తెలుగు</button>
+    <button id="setBtn" class="icon" type="button" data-label="settings" aria-label="Settings" aria-controls="settings" aria-expanded="false">⚙</button>
+  </header>
+
+  <div id="settings" class="panel" hidden>
+    <b data-t="textSize">Text size</b>
+    <button id="small" class="pill" type="button" data-t="normal">Normal</button>
+    <button id="big" class="pill" type="button" data-t="large">Large</button>
+    <label class="field"><span data-t="method">Calculation method</span><select id="method"></select></label>
+    <small><span data-t="version">Version</span> <span id="version"></span></small>
+  </div>
+
+  <div class="shell">
+
+    <!-- LEFT SIDEBAR: slide-out drawer on phones, fixed panel on large screens. Links are added by script.js -->
+    <aside id="sidebar" class="sidebar" data-label="menu" aria-label="Menu">
+      <div class="side-head">
+        <span class="side-title" data-t="sections">Sections</span>
+        <button id="sideClose" class="icon" type="button" data-label="closeMenu" aria-label="Close menu">✕</button>
+      </div>
+      <nav id="sideNav" class="sidenav" data-label="sections" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <span class="logo" aria-hidden="true">ॐ</span>
+        <p data-t="tagline">Your Companion in Vedic Wisdom</p>
+        <small><span data-t="version">Version</span> <span id="sideVersion"></span></small>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+
+    <div class="content">
+
+      <!-- TABS: one tab for each section. Buttons are added by script.js -->
+      <div id="tabs" class="tabs" role="tablist" data-label="tabsLabel" aria-label="Section tabs"></div>
+
+      <main id="main" tabindex="-1">
+        <section id="hero" class="hero">
+          <p data-t="welcome">Welcome to Sravanamithra</p>
+          <h1 id="date"></h1>
+          <span class="orn" aria-hidden="true">✦ ❁ ✦</span>
+          <p data-t="tagline">Your Companion in Vedic Wisdom</p>
+          <p id="heroSummary" class="chips"></p>
+        </section>
+
+        <section id="controls" class="card">
+          <label class="field"><span data-t="city">City</span><select id="city"></select></label>
+          <div class="datebar">
+            <button id="prev" class="pill" type="button" data-t="prev">← Previous</button>
+            <button id="today" class="pill" type="button" data-t="today">Today</button>
+            <button id="next" class="pill" type="button" data-t="next">Next →</button>
+          </div>
+          <label class="field"><span data-t="pickDate">Choose a date</span><input id="picker" type="date" min="2020-01-01" max="2035-12-31"></label>
+        </section>
+
+        <p id="error" class="warn" role="alert" hidden></p>
+        <noscript><p class="warn">Please turn on JavaScript to use Sravanamithra.</p></noscript>
+
+        <!-- TAB 1: Daily Panchangam -->
+        <section id="tab-panchangam" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-panchangam">
+          <div id="home">
+            <section id="panchang" class="card" aria-live="polite"></section>
+            <section id="timings" class="card"></section>
+            <section id="special" class="card"></section>
+            <section id="upcoming" class="card"></section>
+            <section id="detail" class="card"></section>
+          </div>
+        </section>
+
+        <!-- TAB 2: 12 Rasis -->
+        <section id="tab-rasis" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-rasis" hidden>
+          <div class="card"><h2 id="title-rasis"></h2><div id="body-rasis"></div></div>
+        </section>
+
+        <!-- TAB 3: 27 Nakshatras -->
+        <section id="tab-nakshatras" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-nakshatras" hidden>
+          <div class="card"><h2 id="title-nakshatras"></h2><div id="body-nakshatras"></div></div>
+        </section>
+
+        <!-- TAB 4: Festival Calendar -->
+        <section id="tab-festivals" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-festivals" hidden>
+          <div class="card"><h2 id="title-festivals"></h2><div id="body-festivals"></div></div>
+        </section>
+
+        <!-- TAB 5: Muhurtham -->
+        <section id="tab-muhurtham" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-muhurtham" hidden>
+          <div class="card"><h2 id="title-muhurtham"></h2><div id="body-muhurtham"></div></div>
+        </section>
+
+        <!-- TAB 6: Daily Horoscope -->
+        <section id="tab-horoscope" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-horoscope" hidden>
+          <div class="card"><h2 id="title-horoscope"></h2><div id="body-horoscope"></div></div>
+        </section>
+
+        <!-- TAB 7: About Sravanamithra -->
+        <section id="tab-about" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-about" hidden>
+          <div class="card">
+            <h2 data-t="about">About Sravanamithra</h2>
+            <p data-t="aboutText"></p>
+          </div>
+          <div class="card">
+            <h2 data-t="readTitle">How to read this app</h2>
+            <ul class="how">
+              <li data-t="readBook"></li>
+              <li data-t="readCalc"></li>
+              <li data-t="readMarks"></li>
+              <li data-t="readConfirm"></li>
+            </ul>
+          </div>
+          <div class="card quote">
+            <h2 data-t="quote">Today's spiritual quote</h2>
+            <p data-t="quoteText"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- If a file is missing or broken, show a clear message on the page (it tells you which file to check in GitHub) -->
+  <script>
+    window.addEventListener('error', function (e) {
+      var box = document.getElementById('error');
+      var target = e.target;
+      if (!box || box.getAttribute('data-seen')) return;          // show only the first problem
+      if (target && target.tagName === 'SCRIPT') {
+        box.textContent = 'This file did not load: ' + target.getAttribute('src') + ' . Please check it in GitHub.';
+      } else if (e.message) {
+        box.textContent = 'Error in ' + String(e.filename || '').split('/').pop() + ' (line ' + e.lineno + '): ' + e.message;
+      } else return;
+      box.setAttribute('data-seen', 'yes');
+      box.hidden = false;
+    }, true);
+  </script>
+  <script src="version.js"></script>
+  <script src="translations.js"></script>
+  <script src="info.js"></script>
+  <script src="cities.js"></script>
+  <script src="festivals.js"></script>
+  <script src="book.js"></script>
+  <script src="panchangam.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
