@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sravanamithra - Offline</title>
+  <meta name="theme-color" content="#14072b">
+  <link rel="icon" href="icon-192.png.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; color: #fff4dc;
+      font-family: 'Noto Sans Telugu', system-ui, sans-serif; line-height: 1.6;
+      background: radial-gradient(circle at 50% 30%, #5b2a9c 0, #3b1672 38%, #100521 100%); }
+    main { max-width: 460px; }
+    .logo { display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto 16px; border-radius: 50%; font-size: 3rem; color: #14072b;
+      background: radial-gradient(circle at 30% 25%, #ffe08a, #f2c14e 60%, #c8922a); box-shadow: 0 0 0 8px rgba(242, 193, 78, .12), 0 0 40px rgba(242, 193, 78, .45); }
+    h1 { margin: 0 0 4px; color: #f2c14e; font-size: 1.8rem; }
+    h2 { margin: 18px 0 4px; font-size: 1.1rem; color: #f2c14e; }
+    p { margin: 6px 0; color: #cdbbe8; }
+    .box { margin-top: 18px; padding: 16px; border: 1px solid #6b4a9c; border-radius: 20px; background: rgba(42, 17, 82, .8); }
+    a, button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin: 10px 4px 0; padding: 0 20px; border-radius: 999px; border: 1px solid #f2c14e;
+      background: #f2c14e; color: #14072b; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    a.ghost { background: transparent; color: #f2c14e; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fff4dc; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">ॐ</div>
+    <h1>శ్రవణమిత్ర</h1>
+    <p>Sravanamithra</p>
+    <div class="box">
+      <h2>You are offline</h2>
+      <p>This page was not saved on your device yet. Please connect to the internet and open Sravanamithra once. After that, the app opens without internet.</p>
+      <h2>మీరు ఆఫ్&zwnj;లైన్&zwnj;లో ఉన్నారు</h2>
+      <p>ఈ పేజీ ఇంకా మీ ఫోన్&zwnj;లో సేవ్ కాలేదు. ఇంటర్నెట్ కలిపి ఒకసారి శ్రవణమిత్రను తెరవండి. తర్వాత ఇంటర్నెట్ లేకుండా కూడా తెరుచుకుంటుంది.</p>
+      <p>New Panchangam data and updates need internet. | కొత్త సమాచారం, అప్&zwnj;డేట్లకు ఇంటర్నెట్ కావాలి.</p>
+      <button type="button" onclick="location.reload()">Try again / మళ్లీ ప్రయత్నించు</button>
+      <a class="ghost" href="./">Open app / యాప్ తెరువు</a>
+    </div>
+  </main>
+  <script>
+    // As soon as the internet is back, open the app by itself
+    window.addEventListener('online', function () { location.href = './'; });
+  </script>
+</body>
+</html>
