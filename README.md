@@ -1,13 +1,17 @@
-# శ్రవణమిత్ర (Sravanamithra)  -  version 3.0
+# శ్రవణమిత్ర (Sravanamithra)  -  version 3.1.1
 Telugu and English Panchangam companion. Plain HTML, CSS and JavaScript on GitHub Pages. No server, no paid service, no secret keys.
 
-## What is new in 3.0
+## 3.1.1 (Android preparation)
+- Added `icon-maskable-512.png`: a launcher icon with safe padding, so Android can crop it into a circle or rounded shape without cutting the artwork. It is listed in `manifest.json` with `"purpose": "maskable"`.
+- The manifest description no longer mentions Kundali (that feature was removed in 3.1).
+- Nothing else changed. This is the file set to upload before packaging the app for Google Play.
+
+## What is in 3.1
 | Tab | What it does | What it does NOT do |
 |---|---|---|
 | **Reminders** | Daily Panchangam, daily Moon sign, festivals, Ekadashi and Pournami, Rahu Kalam, Yamagandam, Abhijit and Brahma Muhurtham reminders. Choices are saved on the device. Saved notifications and announcements can be read offline. | It cannot promise delivery while the app is closed (see "Three kinds of reminder"). |
-| **My Kundali** | Birth details saved only on the device. Moon sign (Rasi), Nakshatra with pada and Sun sign are calculated (approximate). South Indian style chart. | It does **not** calculate Lagna or planet positions. You can type them in from your Jataka; the chart shows only what you typed. No sample chart is ever shown. |
 | **Navagraha** | Nine Grahas with weekday, symbol, significance, colour, gem and grain in Telugu and English. The Graha of the selected day is highlighted. | Lists follow common tradition and can differ between traditions. |
-| **Listen** (Panchangam and Horoscope tabs) | Reads the day aloud with the browser's SpeechSynthesis. Play, Pause, Stop, language, voice and speed. | Voices depend on the phone and browser. Some devices have no Telugu voice. |
+| **Privacy** | A Privacy Policy page (`privacy.html`, English and Telugu) linked from the menu, Settings and the About tab. | It is a plain description of what this app stores and which sites it connects to. It is not legal advice. |
 | **Offline / install** | Works without internet after one visit. Install button, offline bar, "new version" bar, offline page. | New calculations for data that was never opened, announcements and updates need internet. |
 
 ## Three kinds of reminder (they are different, and the app says so)
@@ -37,19 +41,19 @@ Edit `announcements.json` on GitHub (give every message a new, unique `id`). The
 | File | What it holds |
 |---|---|
 | `index.html`, `style.css` | Page and design |
-| `script.js` | The screens, tabs, menu, listening text |
+| `script.js` | The screens, tabs, menu |
 | `translations.js` | All Telugu and English screen text (data) |
 | `navagraha.js` | The nine Grahas (data) and the Navagraha tab |
-| `kundali.js` | My Kundali tab |
 | `reminders.js` | Which reminders are due and when (shared by the page and `sw.js`) |
 | `notify.js` | Reminders tab, permission, notifications, announcements sync |
-| `voice.js` | Listen bar (SpeechSynthesis) |
 | `pwa.js` | Offline bar, install button, update bar, service worker start |
 | `push-config.js` | Optional real push settings (empty) |
 | `announcements.json` | Owner messages (data) |
+| `privacy.html` | Privacy Policy (English and Telugu). Update the date and text if the app starts storing or sending anything new. |
 | `sw.js` | Service worker: offline files, background reminder check, push |
 | `offline.html` | Page shown if the app was never saved and there is no internet |
 | `manifest.json` | Name, colours and icons for installing |
+| `icon-maskable-512.png` | Launcher icon with safe padding for Android (used when the app is packaged for Google Play) |
 | `version.js` | App version. **Change it on every release** so phones refresh their saved files. |
 | `book.js`, `festivals.js`, `cities.js`, `info.js` | Data |
 | `panchangam.js` | Calculations and the "book first" rule |
@@ -75,10 +79,12 @@ Edit `announcements.json` on GitHub (give every message a new, unique `id`). The
 
 **Navagraha wording** (`navagraha.js`): change a sentence inside quotes and save.
 
+**Removed in 3.1:** the voice reader and My Kundali. If your GitHub still has `voice.js` and `kundali.js`, you can delete those two files; the app no longer uses them.
+
 Keep the commas and quote marks exactly as in the examples.
 
 ## Privacy
-Birth details, reminder choices and saved notifications stay in this browser (localStorage and IndexedDB). Nothing is uploaded. Deleting the site data, or the "Delete saved details" button, removes them.
+Language, city, reminder choices and saved notifications stay in this browser (localStorage and IndexedDB). Nothing is uploaded. Deleting the site data removes them. The full text is in `privacy.html`. Only two outside sites are contacted: Google Fonts (fonts) and GitHub Pages (the app files). If you ever add real push, or anything else that sends data, update `privacy.html` first.
 
 ## Accuracy
-Calculated values are approximate. The traditional method was compared with the Butte Gantala Panchangam only for 5-15 December 2026. Moon sign and star in My Kundali use the same formulas and have **not** been checked for birth years. Reminder times are calculated values too. Confirm important dates and muhurthams in a Panchangam or with a priest. The app makes no predictions.
+Calculated values are approximate. The traditional method was compared with the Butte Gantala Panchangam only for 5-15 December 2026. Reminder times are calculated values too. Confirm important dates and muhurthams in a Panchangam or with a priest. The app makes no predictions.

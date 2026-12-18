@@ -26,11 +26,11 @@
   };
   Object.keys(EXTRA).forEach(key => { if (!TEXT[key]) TEXT[key] = EXTRA[key]; });
 
-  // The ten sections: [route, icon, text key]. The order here is the order in the menu and in the tabs.
+  // The nine sections: [route, icon, text key]. The order here is the order in the menu and in the tabs.
   const PAGES = [
     ['panchangam', '☀', 'pageDetail'], ['rasis', '✦', 'pageRasis'], ['nakshatras', '★', 'pageStars'],
     ['navagraha', '❂', 'pageNavagraha'], ['festivals', '❁', 'pageFestivals'], ['muhurtham', '◷', 'pageMuhurtham'],
-    ['horoscope', '☾', 'pageHoroscope'], ['kundali', '☸', 'pageKundali'], ['reminders', '🔔', 'pageReminders'],
+    ['horoscope', '☾', 'pageHoroscope'], ['reminders', '🔔', 'pageReminders'],
     ['about', 'ॐ', 'about']
   ];
   const DATE_PAGES = ['panchangam', 'muhurtham', 'horoscope'];   // sections that show the city and date controls
@@ -187,8 +187,6 @@
     const atSunrise = kind => { const item = data[kind].value[0]; return item.index === null ? item.raw : limbName(kind, item.index); };
     fill('heroSummary', el('span', { className: 'chip' }, atSunrise('tithi')), el('span', { className: 'chip' }, atSunrise('nakshatra')),
       el('small', {}, t('atSunrise')));
-    if (window.FEATURES && window.FEATURES.listen) { $('listen').hidden = false; fill('listen', feature('listen', 'panchangam')); }
-    else $('listen').hidden = true;
     fill('panchang',
       el('h2', {}, t('panchangam')), badge(data),
       el('dl', {}, limbs,
@@ -256,8 +254,7 @@
     horoscope() {
       const data = dayData(state.date);
       const moon = data.calc.moonSign.map(s => ({ index: s.index, end: s.end }));
-      return [feature('listen', 'horoscope'),
-        el('h3', {}, t('moonIn'), ' ', tag('calc')),
+      return [el('h3', {}, t('moonIn'), ' ', tag('calc')),
         el('p', { className: 'big' }, limbText('rasi', moon, data.nextRise)),
         el('p', { className: 'muted' }, t('noPrediction'))];
     }
@@ -274,42 +271,7 @@
     toastTimer = window.setTimeout(() => { box.hidden = true; }, ms || 3500);
   }
 
-  /* ---------- text for listening (Telugu or English) ---------- */
-  const DAYPART = { 'తె': 'తెల్లవారుజామున', 'ఉ': 'ఉదయం', 'మ': 'మధ్యాహ్నం', 'సా': 'సాయంత్రం', 'రా': 'రాత్రి' };
-  const speakable = text => String(text)
-    .replace(/(తె|ఉ|మ|సా|రా)\.\s(?=\d)/g, (m, k) => DAYPART[k] + ' ')           // "ఉ. 6:30" -> "ఉదయం 6:30"
-    .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F✓✕]/gu, '')                    // pictures and marks are not read
-    .replace(/\s+/g, ' ').trim();
-  // Returns the sentences to read for "panchangam" or "horoscope" in the chosen language, for the selected day and city
-  function speechText(kind, lang) {
-    const saved = state.lang;
-    state.lang = lang === 'te' ? 'te' : 'en';           // the helpers below follow state.lang, so it is switched for a moment
-    try {
-      const te = state.lang === 'te';
-      const data = dayData(state.date);
-      const say = list => (list.length ? list.map(([a, b]) => (te ? time(a) + ' నుండి ' + time(b) + ' వరకు' : 'from ' + time(a) + ' to ' + time(b))).join(', ') : t('none'));
-      const out = [];
-      if (kind === 'horoscope') {
-        const moon = data.calc.moonSign.map(s => ({ index: s.index, end: s.end }));
-        out.push(t('pageHoroscope') + '. ' + longDate(state.date) + '.');
-        out.push(t('moonIn') + ': ' + limbText('rasi', moon, data.nextRise) + '.');
-        out.push(t('noPrediction'));
-      } else {
-        out.push(t('pageDetail') + '. ' + longDate(state.date) + '. ' + nameOf(city()) + '.');
-        out.push(t(data.source === 'book' ? 'fromBook' : data.source === 'mixed' ? 'mixed' : 'calculated').replace(/\s*\(.*?\)/, '') + '.');
-        ['tithi', 'nakshatra', 'yoga', 'karana'].forEach(k => out.push(t(k) + ': ' + limbText(k, data[k].value, data.nextRise) + '.'));
-        out.push(t('sunrise') + ': ' + time(data.sunrise.value) + '.');
-        out.push(t('sunset') + ': ' + time(data.sunset.value) + '.');
-        TIMINGS.forEach(([key]) => out.push(t(key) + ': ' + say(data[key].value) + '.'));
-        const special = specialItems(data);
-        if (special.length) out.push(t('special') + ': ' + special.join('. ') + '.');
-        out.push(t('readConfirm'));
-      }
-      return out.map(speakable).filter(Boolean);
-    } finally { state.lang = saved; }
-  }
-
-  /* ---------- new features (navagraha.js, notify.js, voice.js, kundali.js plug in here) ---------- */
+  /* ---------- new features (navagraha.js and notify.js plug in here) ---------- */
   // Each one adds window.FEATURES.<name> = function (api, extra) { return node(s); }.
   // If a file is missing or has a bug, only its own tab shows a message; the rest of the app keeps working.
   function feature(name, extra) {
@@ -322,12 +284,11 @@
   }
   const api = {
     el, attrs, fill, t, pick, nameOf, li, state, time, ranges, longDate, limbName, limbText, dayData, tag, badge, legend, row,
-    city, cities: CITIES, INFO, todayIso, addDays, store, toast, speechText, bookNotes,
+    city, cities: CITIES, INFO, todayIso, addDays, store, toast, bookNotes,
     render: () => render(), setDate: iso => setDate(iso), go: name => go(name)
   };
   Object.assign(views, {
     navagraha: () => feature('navagraha'),
-    kundali: () => feature('kundali'),
     reminders: () => feature('reminders')
   });
 
@@ -443,7 +404,6 @@
 
   function setDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || Number.isNaN(Date.parse(iso))) return;
-    if (window.Voice) window.Voice.stop();
     state.date = iso;
     state.followToday = iso === todayIso();
     render();
@@ -530,9 +490,7 @@
   window.addEventListener('resize', measureHeader);
   window.addEventListener('load', measureHeader);
 
-  const quiet = () => { if (window.Voice) window.Voice.stop(); };       // stop reading aloud when the content changes
   const change = (key, value, saveAs) => {
-    quiet();
     state[key] = value; store.set(key, saveAs === undefined ? value : saveAs); render();
     if (window.Notify) window.Notify.refresh();                         // reminders follow the language, city and method
   };
@@ -546,7 +504,7 @@
   $('today').onclick = () => setDate(todayIso());
   $('picker').onchange = e => setDate(e.target.value);
 
-  window.addEventListener('hashchange', () => { quiet(); closeSettings(); closeDrawer(); render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { closeSettings(); closeDrawer(); render(); window.scrollTo(0, 0); });
   // If the app stays open past midnight, move to the new day
   const newDay = () => { if (state.followToday && state.date !== todayIso()) setDate(todayIso()); };
   document.addEventListener('visibilitychange', newDay);
@@ -554,6 +512,8 @@
 
   $('version').textContent = window.APP_VERSION || '';
   $('sideVersion').textContent = window.APP_VERSION || '';
+  // Version 3.0 had "My Kundali" and a voice reader. They were removed, so their saved settings are cleaned up.
+  ['kundali', 'voiceLang', 'voiceURI', 'voiceRate'].forEach(key => { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } });
   showMenuState();
   render();
   showIntro();

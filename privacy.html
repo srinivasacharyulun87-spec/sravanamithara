@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - Sravanamithra</title>
+  <meta name="description" content="Privacy Policy of Sravanamithra, the Telugu and English Panchangam app.">
+  <meta name="theme-color" content="#14072b">
+  <link rel="icon" href="icon-192.png.png">
+  <style>
+    :root { --violet: #14072b; --card: #2a1152; --gold: #f2c14e; --cream: #fff4dc; --muted: #cdbbe8; --line: #6b4a9c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--cream); font-family: 'Noto Sans Telugu', system-ui, sans-serif; line-height: 1.7; overflow-wrap: break-word;
+      background: radial-gradient(900px 420px at 50% -80px, #3a1670 0, transparent 70%), var(--violet); background-attachment: fixed; }
+    header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: rgba(20, 7, 43, .92); border-bottom: 1px solid var(--gold); }
+    header .logo { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; color: var(--violet); font-size: 1.25rem;
+      background: radial-gradient(circle at 30% 25%, #ffe08a, var(--gold) 60%, #c8922a); }
+    header b { margin-right: auto; color: var(--gold); }
+    a { color: var(--gold); }
+    .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--gold); background: var(--card); color: var(--cream); text-decoration: none; font-weight: 600; }
+    a:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+    main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+    .langs { display: flex; gap: 8px; margin: 4px 0 8px; }
+    section { margin-top: 16px; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, #33165f, var(--card) 55%); }
+    h1 { margin: 12px 0 4px; color: var(--gold); font-size: 1.6rem; line-height: 1.35; }
+    h2 { margin: 18px 0 6px; color: var(--gold); font-size: 1.1rem; }
+    h2:first-of-type { margin-top: 4px; }
+    p, li { margin: 6px 0; }
+    ul { padding-left: 20px; margin: 6px 0; }
+    .date { color: var(--muted); font-size: .9rem; }
+    .box { padding: 10px 14px; border-left: 4px solid var(--gold); border-radius: 12px; background: rgba(16, 5, 33, .75); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .92rem; }
+    th, td { padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid rgba(107, 74, 156, .5); }
+    th:nth-child(1) { width: 36%; } th:nth-child(2) { width: 32%; }
+    th { color: var(--gold); }
+    code { color: var(--gold); word-break: break-all; }
+    @media (max-width: 520px) { th, td { padding: 5px 4px; font-size: .82rem; } section { padding: 14px 12px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo" aria-hidden="true">ॐ</span><b>Sravanamithra · శ్రవణమిత్ర</b>
+    <a class="pill" href="./">← App / యాప్</a>
+  </header>
+  <main>
+    <nav class="langs" aria-label="Language / భాష">
+      <a class="pill" href="#english">English</a>
+      <a class="pill" href="#telugu">తెలుగు</a>
+    </nav>
+
+    <section id="english" lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="date">Sravanamithra (శ్రవణమిత్ర) · App version 3.1 · Last updated: 17 December 2026</p>
+
+      <h2>1. In short</h2>
+      <div class="box">
+        <ul>
+          <li>No account, no login, no ads, and no tracking or analytics tools.</li>
+          <li>The app does not collect your name, phone number, email, location or birth details.</li>
+          <li>Your choices stay on your own phone or computer. The app does not send them to the owner or to anyone else.</li>
+          <li>The app has no server of its own.</li>
+        </ul>
+      </div>
+
+      <h2>2. What the app saves on your device, and why</h2>
+      <table>
+        <thead><tr><th>What</th><th>Where</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Language, text size, calculation method, chosen city</td><td>localStorage</td><td>To remember your choices</td></tr>
+          <tr><td>Reminder choices (which reminders and at what time)</td><td>localStorage, and a copy in IndexedDB</td><td>The copy lets the background check read them</td></tr>
+          <tr><td>List of saved notifications, announcements, and a record of which reminders were already shown</td><td>IndexedDB</td><td>To read them offline and not repeat a reminder</td></tr>
+          <tr><td>App files</td><td>Cache Storage</td><td>So the app opens without internet</td></tr>
+          <tr><td>A note that the welcome screen was shown</td><td>sessionStorage</td><td>Removed when you close the tab or app</td></tr>
+        </tbody>
+      </table>
+      <p>The app itself does not use cookies. All of this stays on your device. You can remove it at any time (see section 6).</p>
+
+      <h2>3. Notifications</h2>
+      <ul>
+        <li>The app asks for notification permission only when you press "Turn on reminders". If you refuse, reminders appear only inside the app.</li>
+        <li>Reminders are worked out and shown on your device. No server is involved.</li>
+        <li>"Real push" (messages sent from a server) is not set up. If the owner sets it up later, your device's push address (a technical address issued by the browser's push service) would be sent to that push server only after you press "Connect to push server", and this policy will be updated first.</li>
+      </ul>
+
+      <h2>4. Connections the app makes</h2>
+      <ul>
+        <li><b>Hosting:</b> the app files come from GitHub Pages (github.io). Like any website host, GitHub may record technical details such as your IP address when files are requested. See GitHub's own privacy statement.</li>
+        <li><b>Fonts:</b> the app loads fonts from Google Fonts (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>). That request shows your IP address and browser details to Google. If the fonts cannot load, the app still works with ordinary fonts.</li>
+        <li><b>Announcements:</b> the app downloads <code>announcements.json</code> from the same site to show messages from the owner. Nothing about you is sent except what any web request contains.</li>
+        <li>There is no other third-party service. Your information is not sold or shared.</li>
+      </ul>
+
+      <h2>5. What the app does not do</h2>
+      <p>It does not track you across websites, build a profile of you, show ads, or use your contacts, camera, microphone or location.</p>
+
+      <h2>6. Your control</h2>
+      <ul>
+        <li>Reminders tab: turn reminders off, and use "Clear list" to delete saved notifications.</li>
+        <li>You can change the notification permission in your browser's site settings.</li>
+        <li>To delete everything the app saved: browser Settings → Site settings → this site → Clear data. For an installed app on Android: long-press the app icon → App info → Storage → Clear storage, or uninstall the app.</li>
+      </ul>
+
+      <h2>7. Children</h2>
+      <p>The app is not made specially for children and does not collect personal information from anyone, including children.</p>
+
+      <h2>8. Changes to this policy</h2>
+      <p>If this policy changes, the date above will change, and important changes will be announced in the app.</p>
+
+      <h2>9. Contact</h2>
+      <p>For questions, open an "Issue" on the project's GitHub page: <a href="https://github.com/srinivasacharyulun87-spec/sravanamithara">github.com/srinivasacharyulun87-spec/sravanamithara</a></p>
+    </section>
+
+    <section id="telugu" lang="te">
+      <h1>గోప్యతా విధానం</h1>
+      <p class="date">శ్రవణమిత్ర · యాప్ వెర్షన్ 3.1 · చివరిగా మార్చినది: 17 డిసెంబర్ 2026</p>
+
+      <h2>1. సంక్షిప్తంగా</h2>
+      <div class="box">
+        <ul>
+          <li>ఖాతా, లాగిన్, ప్రకటనలు, ట్రాకింగ్ లేదా అనలిటిక్స్ టూల్స్ ఏవీ లేవు.</li>
+          <li>యాప్ మీ పేరు, ఫోన్ నంబర్, ఇమెయిల్, లొకేషన్, జన్మ వివరాలు ఏవీ సేకరించదు.</li>
+          <li>మీ ఎంపికలు మీ ఫోన్ లేదా కంప్యూటర్&zwnj;లోనే ఉంటాయి. యాప్ వాటిని యజమానికి గానీ మరెవరికీ గానీ పంపదు.</li>
+          <li>ఈ యాప్&zwnj;కు సొంత సర్వర్ లేదు.</li>
+        </ul>
+      </div>
+
+      <h2>2. మీ పరికరంలో యాప్ ఏమి సేవ్ చేస్తుంది, ఎందుకు</h2>
+      <table>
+        <thead><tr><th>ఏమిటి</th><th>ఎక్కడ</th><th>ఎందుకు</th></tr></thead>
+        <tbody>
+          <tr><td>భాష, అక్షరాల పరిమాణం, లెక్కించే పద్ధతి, ఎంచుకున్న నగరం</td><td>localStorage</td><td>మీ ఎంపికలు గుర్తుంచుకోవడానికి</td></tr>
+          <tr><td>రిమైండర్ ఎంపికలు (ఏవి, ఏ సమయానికి)</td><td>localStorage, ఒక కాపీ IndexedDB లో</td><td>కాపీ వల్ల బ్యాక్&zwnj;గ్రౌండ్ చెక్ వాటిని చదవగలదు</td></tr>
+          <tr><td>సేవ్ అయిన నోటిఫికేషన్ల జాబితా, ప్రకటనలు, ఏ రిమైండర్లు ఇప్పటికే చూపామో రికార్డు</td><td>IndexedDB</td><td>ఆఫ్&zwnj;లైన్&zwnj;లో చదవడానికి, రిమైండర్ మళ్లీ రాకుండా ఉండటానికి</td></tr>
+          <tr><td>యాప్ ఫైళ్లు</td><td>Cache Storage</td><td>ఇంటర్నెట్ లేకుండా యాప్ తెరవడానికి</td></tr>
+          <tr><td>స్వాగత తెర చూపామని ఒక గుర్తు</td><td>sessionStorage</td><td>టాబ్ లేదా యాప్ మూసినప్పుడు పోతుంది</td></tr>
+        </tbody>
+      </table>
+      <p>యాప్ స్వయంగా cookies వాడదు. ఇవన్నీ మీ పరికరంలోనే ఉంటాయి. ఎప్పుడైనా తొలగించవచ్చు (6వ విభాగం చూడండి).</p>
+
+      <h2>3. నోటిఫికేషన్లు</h2>
+      <ul>
+        <li>మీరు "రిమైండర్లు ఆన్ చేయి" నొక్కినప్పుడు మాత్రమే యాప్ నోటిఫికేషన్ అనుమతి అడుగుతుంది. వద్దంటే రిమైండర్లు యాప్ లోపలే కనిపిస్తాయి.</li>
+        <li>రిమైండర్లు మీ పరికరంలోనే లెక్కించి చూపిస్తాం. సర్వర్ ప్రమేయం లేదు.</li>
+        <li>"నిజమైన పుష్" (సర్వర్ నుంచి వచ్చే సందేశాలు) సెటప్ కాలేదు. యజమాని తర్వాత సెటప్ చేస్తే, మీరు "పుష్ సర్వర్&zwnj;కు కలుపు" నొక్కిన తర్వాత మాత్రమే మీ పరికరం పుష్ చిరునామా (బ్రౌజర్ పుష్ సేవ ఇచ్చే సాంకేతిక చిరునామా) ఆ సర్వర్&zwnj;కు వెళ్తుంది. అంతకు ముందే ఈ విధానాన్ని మారుస్తాం.</li>
+      </ul>
+
+      <h2>4. యాప్ చేసే కనెక్షన్లు</h2>
+      <ul>
+        <li><b>హోస్టింగ్:</b> యాప్ ఫైళ్లు GitHub Pages (github.io) నుంచి వస్తాయి. ఏ వెబ్&zwnj;సైట్ హోస్ట్ లాగానే GitHub కూడా ఫైళ్లు అడిగినప్పుడు IP అడ్రస్ వంటి సాంకేతిక వివరాలు నమోదు చేయవచ్చు. GitHub గోప్యతా ప్రకటన చూడండి.</li>
+        <li><b>ఫాంట్లు:</b> యాప్ Google Fonts (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) నుంచి ఫాంట్లు తెస్తుంది. ఆ అభ్యర్థనలో మీ IP అడ్రస్, బ్రౌజర్ వివరాలు Google కు కనిపిస్తాయి. ఫాంట్లు రాకపోయినా యాప్ సాధారణ ఫాంట్లతో పనిచేస్తుంది.</li>
+        <li><b>ప్రకటనలు:</b> యజమాని సందేశాలు చూపడానికి అదే సైట్ నుంచి <code>announcements.json</code> తెస్తుంది. సాధారణ వెబ్ అభ్యర్థనలో ఉండేవి తప్ప మీ గురించి ఏమీ పంపదు.</li>
+        <li>మరే ఇతర మూడో పక్ష సేవలు లేవు. మీ సమాచారం అమ్మడం, పంచుకోవడం జరగదు.</li>
+      </ul>
+
+      <h2>5. యాప్ చేయనివి</h2>
+      <p>వెబ్&zwnj;సైట్ల మధ్య మిమ్మల్ని ట్రాక్ చేయదు, మీ ప్రొఫైల్ తయారు చేయదు, ప్రకటనలు చూపదు, మీ కాంటాక్ట్స్, కెమెరా, మైక్రోఫోన్, లొకేషన్ వాడదు.</p>
+
+      <h2>6. మీ నియంత్రణ</h2>
+      <ul>
+        <li>రిమైండర్లు టాబ్&zwnj;లో రిమైండర్లు ఆఫ్ చేయవచ్చు. "జాబితా తొలగించు" నొక్కితే సేవ్ అయిన నోటిఫికేషన్లు పోతాయి.</li>
+        <li>నోటిఫికేషన్ అనుమతిని మీ బ్రౌజర్ సైట్ సెట్టింగ్స్&zwnj;లో మార్చవచ్చు.</li>
+        <li>యాప్ సేవ్ చేసినవన్నీ తొలగించడానికి: బ్రౌజర్ Settings → Site settings → ఈ సైట్ → Clear data. Android లో ఇన్&zwnj;స్టాల్ చేసిన యాప్ అయితే: యాప్ ఐకాన్ నొక్కి పట్టి → App info → Storage → Clear storage, లేదా యాప్&zwnj;ను అన్&zwnj;ఇన్&zwnj;స్టాల్ చేయండి.</li>
+      </ul>
+
+      <h2>7. పిల్లలు</h2>
+      <p>ఈ యాప్ పిల్లల కోసం ప్రత్యేకంగా తయారు కాలేదు. పిల్లలతో సహా ఎవరి వ్యక్తిగత సమాచారాన్నీ సేకరించదు.</p>
+
+      <h2>8. ఈ విధానంలో మార్పులు</h2>
+      <p>ఈ విధానం మారితే పైన తేదీ మారుతుంది. ముఖ్యమైన మార్పులను యాప్&zwnj;లో ప్రకటిస్తాం.</p>
+
+      <h2>9. సంప్రదింపు</h2>
+      <p>ప్రశ్నలుంటే ఈ ప్రాజెక్ట్ GitHub పేజీలో "Issue" తెరవండి: <a href="https://github.com/srinivasacharyulun87-spec/sravanamithara">github.com/srinivasacharyulun87-spec/sravanamithara</a></p>
+    </section>
+
+    <p style="text-align:center"><a class="pill" href="./">← Back to the app / యాప్&zwnj;కు తిరిగి వెళ్లు</a></p>
+  </main>
+</body>
+</html>

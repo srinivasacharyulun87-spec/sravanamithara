@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": [
     {
-      "id": "welcome-3-0",
-      "date": "2026-12-16",
-      "title": ["Sravanamithra 3.0", "శ్రవణమిత్ర 3.0"],
+      "id": "update-3-1",
+      "date": "2026-12-17",
+      "title": ["Sravanamithra 3.1", "శ్రవణమిత్ర 3.1"],
       "body": [
-        "New: Reminders, Navagraha, My Kundali and listening in Telugu. Works offline once opened with internet.",
-        "కొత్తవి: రిమైండర్లు, నవగ్రహాలు, నా కుండలి, తెలుగులో వినే సౌకర్యం. ఒకసారి ఇంటర్నెట్\u200cతో తెరిస్తే ఆఫ్\u200cలైన్\u200cలో పనిచేస్తుంది."
+        "A Privacy Policy was added (About tab and menu). The voice reader and My Kundali were removed.",
+        "గోప్యతా విధానం చేర్చాం (About టాబ్, మెనూలో). వాయిస్ రీడర్, నా కుండలి తీసివేశాం."
       ]
     }
   ]

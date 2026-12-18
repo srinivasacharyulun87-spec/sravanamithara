@@ -2,7 +2,7 @@
   "id": "/sravanamithara/",
   "name": "శ్రవణమిత్ర - Sravanamithra",
   "short_name": "శ్రవణమిత్ర",
-  "description": "Telugu and English Panchangam, Navagraha, reminders and Kundali companion",
+  "description": "Telugu and English Panchangam, Navagraha and reminders companion",
   "start_url": "/sravanamithara/",
   "scope": "/sravanamithara/",
   "display": "standalone",
@@ -23,6 +23,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "categories": [

@@ -13,7 +13,7 @@ const CACHE_NAME = PREFIX + self.APP_VERSION;
 const CORE = ['./', 'index.html', 'style.css', 'version.js', 'translations.js', 'info.js', 'cities.js', 'festivals.js',
   'book.js', 'panchangam.js', 'script.js', 'manifest.json', 'icon-192.png.png', 'icon-512.png.png'];
 // Nice to have: a missing one does not stop the install.
-const MORE = ['navagraha.js', 'reminders.js', 'push-config.js', 'notify.js', 'voice.js', 'kundali.js', 'pwa.js', 'offline.html', 'announcements.json'];
+const MORE = ['navagraha.js', 'reminders.js', 'push-config.js', 'notify.js', 'pwa.js', 'offline.html', 'privacy.html', 'announcements.json'];
 
 // The reminder code is shared with the page. If it cannot be loaded, the app still works without background reminders.
 let reminderCodeReady = false;

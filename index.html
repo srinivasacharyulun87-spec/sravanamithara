@@ -46,6 +46,7 @@
     <button id="installBtn" class="pill primary" type="button" data-t="install" hidden>Install app</button>
     <small class="pwa-line"><span data-t="offlineUse">Offline use:</span> <b id="pwaState" data-t="pwaNotReady">Not ready yet</b></small>
     <small><span data-t="version">Version</span> <span id="version"></span></small>
+    <a class="privacy-link" href="privacy.html" data-t="privacyLink">Privacy Policy</a>
   </div>
 
   <div class="shell">
@@ -61,6 +62,7 @@
         <span class="logo" aria-hidden="true">ॐ</span>
         <p data-t="tagline">Your Companion in Vedic Wisdom</p>
         <small><span data-t="version">Version</span> <span id="sideVersion"></span></small>
+        <a class="side-privacy" href="privacy.html" data-t="privacyLink">Privacy Policy</a>
       </div>
     </aside>
     <div id="scrim" class="scrim"></div>
@@ -95,7 +97,6 @@
         <!-- TAB 1: Daily Panchangam -->
         <section id="tab-panchangam" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-panchangam">
           <div id="home">
-            <section id="listen" class="card" hidden></section>
             <section id="panchang" class="card" aria-live="polite"></section>
             <section id="timings" class="card"></section>
             <section id="special" class="card"></section>
@@ -134,17 +135,12 @@
           <div class="card"><h2 id="title-horoscope"></h2><div id="body-horoscope"></div></div>
         </section>
 
-        <!-- TAB 8: My Kundali (saved only on this device) -->
-        <section id="tab-kundali" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-kundali" hidden>
-          <h2 id="title-kundali" class="tabtitle"></h2><div id="body-kundali" class="stack"></div>
-        </section>
-
-        <!-- TAB 9: Reminders (local, browser notifications, push) -->
+        <!-- TAB 8: Reminders (local, browser notifications, push) -->
         <section id="tab-reminders" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-reminders" hidden>
           <div class="card"><h2 id="title-reminders"></h2><div id="body-reminders"></div></div>
         </section>
 
-        <!-- TAB 10: About Sravanamithra -->
+        <!-- TAB 9: About Sravanamithra -->
         <section id="tab-about" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-about" hidden>
           <div class="card">
             <h2 data-t="about">About Sravanamithra</h2>
@@ -158,6 +154,16 @@
               <li data-t="readMarks"></li>
               <li data-t="readConfirm"></li>
             </ul>
+          </div>
+          <div class="card" id="privacy">
+            <h2 data-t="privacyTitle">Privacy</h2>
+            <ul class="how">
+              <li data-t="privacyL1"></li>
+              <li data-t="privacyL2"></li>
+              <li data-t="privacyL3"></li>
+              <li data-t="privacyL4"></li>
+            </ul>
+            <p><a class="pill" href="privacy.html" data-t="privacyLinkFull">Read the full Privacy Policy</a></p>
           </div>
           <div class="card quote">
             <h2 data-t="quote">Today's spiritual quote</h2>
@@ -196,8 +202,6 @@
   <script src="reminders.js"></script>
   <script src="push-config.js"></script>
   <script src="notify.js"></script>
-  <script src="voice.js"></script>
-  <script src="kundali.js"></script>
   <script src="pwa.js"></script>
   <script src="script.js"></script>
 </body>

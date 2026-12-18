@@ -356,7 +356,8 @@
     drawStatus(); drawCaps(); drawControls(); drawUpcoming(); drawInbox(); drawNews(); drawPush();
     const again = () => { if (!root.isConnected) { window.removeEventListener('sravanamithra:inbox', again); return; } drawInbox(); drawNews(); };
     window.addEventListener('sravanamithra:inbox', again);
-    root.append(kinds, status, caps$, controls, upcoming, inbox, news, pushBox);
+    root.append(kinds, status, caps$, controls, upcoming, inbox, news, pushBox,
+      el('p', { className: 'muted' }, t('remPrivacy') + ' ', el('a', { href: 'privacy.html' }, t('privacyLink'))));
     return root;
   }
 
